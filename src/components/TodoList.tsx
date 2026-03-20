@@ -1,8 +1,30 @@
 import React from "react";
 import "../styles/TodoList.css";
 
-function TodoList(props) {
+type Todo = {
+  text: string;
+  completed: boolean;
+};
+
+type TodoListProps = {
+  error: boolean;
+  loading: boolean;
+  searchText: string;
+  totalTodos: number;
+  searchedTodos: Todo[];
+  render?: (todo: Todo) => React.ReactNode;
+  children?: (todo: Todo) => React.ReactNode;
+  onError: () => React.ReactNode;
+  onLoading: () => React.ReactNode;
+  onEmptyTodos: () => React.ReactNode;
+  onEmptySearchResults: (searchText: string) => React.ReactNode;
+};
+
+function TodoList(props: TodoListProps) {
   const renderFunc = props.children || props.render;
+  if (!renderFunc) {
+    return null;
+  }
 
   return (
     <section className="TodoList-container">
@@ -20,4 +42,4 @@ function TodoList(props) {
   );
 }
 
-export { TodoList };
+export { TodoList, type Todo };

@@ -1,9 +1,15 @@
-import React from "react";
 import { CompleteIcon } from "./CompleteIcon";
 import { DeleteIcon } from "./DeleteIcon";
 import "../styles/TodoItem.css";
 
-function TodoItem(props) {
+type TodoItemProps = {
+  text: string;
+  completed: boolean;
+  onComplete: () => void;
+  onDelete: () => void;
+};
+
+function TodoItem(props: TodoItemProps) {
   return (
     <li className="TodoItem">
       <CompleteIcon completed={props.completed} onComplete={props.onComplete} />

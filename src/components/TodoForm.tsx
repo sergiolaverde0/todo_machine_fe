@@ -1,16 +1,21 @@
 import React from "react";
 import "../styles/TodoForm.css";
 
-function TodoForm({ addTodo, setOpenModal }) {
+type TodoFormProps = {
+  addTodo: (text: string) => void;
+  setOpenModal: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+function TodoForm({ addTodo, setOpenModal }: TodoFormProps) {
   const [newTodoValue, setNewTodoValue] = React.useState("");
 
-  const onChange = (event) => {
+  const onChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     setNewTodoValue(event.target.value);
   };
   const onCancel = () => {
     setOpenModal(false);
   };
-  const onSubmit = (event) => {
+  const onSubmit = (event: React.SubmitEvent) => {
     event.preventDefault();
     addTodo(newTodoValue);
     setOpenModal(false);

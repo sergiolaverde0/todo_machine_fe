@@ -1,7 +1,6 @@
-import React from "react";
 import { TodoIcon } from "./TodoIcon";
 
-function DeleteIcon({ onDelete }) {
+function DeleteIcon({ onDelete }: { onDelete: () => void }) {
   return <TodoIcon type="delete" onClick={onDelete} />;
 }
 

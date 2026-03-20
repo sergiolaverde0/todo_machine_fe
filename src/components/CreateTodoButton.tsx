@@ -1,7 +1,10 @@
-import React from "react";
 import "../styles/CreateTodoButton.css";
 
-function CreateTodoButton(props) {
+type CreateTodoButtonProps = {
+  setOpenModal: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+function CreateTodoButton(props: CreateTodoButtonProps) {
   const onClickButton = () => {
     props.setOpenModal((prevState) => !prevState);
   };

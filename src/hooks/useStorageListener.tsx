@@ -1,6 +1,6 @@
 import React from "react";
 
-function useStorageListener(sincronize) {
+function useStorageListener(sincronize: () => void) {
   const [storageChange, setStorageChange] = React.useState(false);
 
   window.addEventListener("storage", (change) => {

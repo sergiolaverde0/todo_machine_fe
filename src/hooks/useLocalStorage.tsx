@@ -1,6 +1,20 @@
 import React from "react";
+import { Todo } from "../components/TodoList";
 
-function useLocalStorage(itemName, initialValue) {
+type Action =
+  | { type: typeof actionTypes.error; payload: unknown }
+  | { type: typeof actionTypes.save; payload: Todo[] }
+  | { type: typeof actionTypes.success; payload: Todo[] }
+  | { type: typeof actionTypes.sincronize };
+
+type State = {
+  sincronizedItem: boolean;
+  error: boolean;
+  loading: boolean;
+  item: Todo[];
+};
+
+function useLocalStorage(itemName: string, initialValue: Todo[]) {
   const [state, dispatch] = React.useReducer(
     reducer,
     initialState({ initialValue }),
@@ -8,19 +22,19 @@ function useLocalStorage(itemName, initialValue) {
   const { sincronizedItem, error, loading, item } = state;
 
   // ACTION CREATORS
-  const onError = (error) =>
+  const onError = (error: unknown) =>
     dispatch({
       type: actionTypes.error,
       payload: error,
     });
 
-  const onSuccess = (item) =>
+  const onSuccess = (item: Todo[]) =>
     dispatch({
       type: actionTypes.success,
       payload: item,
     });
 
-  const onSave = (item) =>
+  const onSave = (item: Todo[]) =>
     dispatch({
       type: actionTypes.save,
       payload: item,
@@ -51,7 +65,7 @@ function useLocalStorage(itemName, initialValue) {
     }, 3000);
   }, [sincronizedItem, itemName, initialValue]);
 
-  const saveItem = (newItem) => {
+  const saveItem = (newItem: Todo[]) => {
     try {
       const stringifiedItem = JSON.stringify(newItem);
       localStorage.setItem(itemName, stringifiedItem);
@@ -74,7 +88,7 @@ function useLocalStorage(itemName, initialValue) {
   };
 }
 
-const initialState = ({ initialValue }) => ({
+const initialState = ({ initialValue }: { initialValue: Todo[] }) => ({
   sincronizedItem: true,
   error: false,
   loading: true,
@@ -86,33 +100,34 @@ const actionTypes = {
   success: "SUCCESS",
   save: "SAVE",
   sincronize: "SINCRONIZE",
-};
+} as const;
 
-const reducerObject = (state, payload) => ({
-  [actionTypes.error]: {
-    ...state,
-    error: true,
-  },
-  [actionTypes.success]: {
-    ...state,
-    error: false,
-    loading: false,
-    sincronizedItem: true,
-    item: payload,
-  },
-  [actionTypes.save]: {
-    ...state,
-    item: payload,
-  },
-  [actionTypes.sincronize]: {
-    ...state,
-    sincronizedItem: false,
-    loading: true,
-  },
-});
-
-const reducer = (state, action) => {
-  return reducerObject(state, action.payload)[action.type] || state;
+const reducer = (state: State, action: Action) => {
+  switch (action.type) {
+    case actionTypes.error:
+      return { ...state, error: true };
+    case actionTypes.success:
+      return {
+        ...state,
+        error: false,
+        loading: false,
+        sincronizedItem: true,
+        item: action.payload,
+      };
+    case actionTypes.save:
+      return {
+        ...state,
+        item: action.payload,
+      };
+    case actionTypes.sincronize:
+      return {
+        ...state,
+        sincronizedItem: false,
+        loading: true,
+      };
+    default:
+      return state;
+  }
 };
 
 export { useLocalStorage };

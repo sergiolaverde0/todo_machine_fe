@@ -2,10 +2,14 @@ import React from "react";
 import ReactDOM from "react-dom";
 import "../styles/Modal.css";
 
-function Modal({ children }) {
+type ModalProps = {
+  children: React.ReactNode;
+};
+
+function Modal({ children }: ModalProps) {
   return ReactDOM.createPortal(
     <div className="ModalBackground">{children}</div>,
-    document.getElementById("modal"),
+    document.getElementById("modal")!,
   );
 }
 

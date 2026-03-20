@@ -1,8 +1,13 @@
-import React from "react";
 import "../styles/TodoSearch.css";
 
-function TodoSearch({ searchValue, setSearchValue, loading }) {
-  const onSearchValueChange = (event) => {
+type TodoSearchProps = {
+  searchValue: string;
+  setSearchValue: React.Dispatch<React.SetStateAction<string>>;
+  loading: boolean;
+};
+
+function TodoSearch({ searchValue, setSearchValue, loading }: TodoSearchProps) {
+  const onSearchValueChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     console.log(event.target.value);
     setSearchValue(event.target.value);
   };

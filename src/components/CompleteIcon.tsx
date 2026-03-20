@@ -1,7 +1,11 @@
-import React from "react";
 import { TodoIcon } from "./TodoIcon";
 
-function CompleteIcon({ completed, onComplete }) {
+type CompleteIconProps = {
+  completed: boolean;
+  onComplete: () => void;
+};
+
+function CompleteIcon({ completed, onComplete }: CompleteIconProps) {
   return (
     <TodoIcon
       type="check"
