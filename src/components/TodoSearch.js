@@ -1,5 +1,5 @@
-import React from 'react';
-import '../styles/TodoSearch.css';
+import React from "react";
+import "../styles/TodoSearch.css";
 
 function TodoSearch({ searchValue, setSearchValue, loading }) {
   const onSearchValueChange = (event) => {
