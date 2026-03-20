@@ -1,5 +1,5 @@
 import React from 'react';
-import './TodoList.css'
+import '../styles/TodoList.css'
 
 function TodoList(props) {
   const renderFunc = props.children || props.render;

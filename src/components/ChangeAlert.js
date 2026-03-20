@@ -1,6 +1,6 @@
 import React from 'react';
-import { useStorageListener } from './useStorageListener';
-import './ChangeAlert.css';
+import { useStorageListener } from '../hooks/useStorageListener';
+import '../styles/ChangeAlert.css';
 
 function ChangeAlert({ sincronize }) {
   const { show, toggleShow } = useStorageListener(sincronize);

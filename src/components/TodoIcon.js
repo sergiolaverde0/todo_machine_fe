@@ -1,7 +1,7 @@
 import React from 'react';
-import { ReactComponent as CheckSVG } from './check.svg';
-import { ReactComponent as DeleteSVG } from './delete.svg';
-import './TodoIcon.css';
+import { ReactComponent as CheckSVG } from '../assets/check.svg';
+import { ReactComponent as DeleteSVG } from '../assets/delete.svg';
+import '../styles/TodoIcon.css';
 
 const iconTypes = {
   "check": color => (
