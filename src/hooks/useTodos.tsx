@@ -11,7 +11,6 @@ function useTodos() {
     error,
   } = useLocalStorage("TODOS_V1", []);
   const [searchValue, setSearchValue] = React.useState("");
-  const [openModal, setOpenModal] = React.useState(false);
 
   const completedTodos = todos.filter((todo: Todo) => !!todo.completed).length;
   const totalTodos = todos.length;
@@ -33,21 +32,33 @@ function useTodos() {
     newTodos.push({
       completed: false,
       text,
+      id: Date.now().toString(16),
     });
     saveTodos(newTodos);
   };
 
-  const completeTodo = (text: string) => {
-    const todoIndex = todos.findIndex((todo: Todo) => todo.text === text);
+  const getTodo = (id: string) => {
+    return todos.find((todo) => todo.id === id);
+  };
+
+  const completeTodo = (id: string) => {
+    const todoIndex = todos.findIndex((todo: Todo) => todo.id === id);
     const newTodos = [...todos];
     newTodos[todoIndex].completed = true;
     saveTodos(newTodos);
   };
 
-  const deleteTodo = (text: string) => {
-    const todoIndex = todos.findIndex((todo: Todo) => todo.text === text);
+  const deleteTodo = (id: string) => {
+    const todoIndex = todos.findIndex((todo: Todo) => todo.id === id);
     const newTodos = [...todos];
     newTodos.splice(todoIndex, 1);
+    saveTodos(newTodos);
+  };
+
+  const editTodo = (id: string, text: string) => {
+    const todoIndex = todos.findIndex((todo: Todo) => todo.id === id);
+    const newTodos = [...todos];
+    newTodos[todoIndex].text = text;
     saveTodos(newTodos);
   };
 
@@ -58,7 +69,7 @@ function useTodos() {
     completedTodos,
     searchValue,
     searchedTodos,
-    openModal,
+    getTodo,
   };
 
   const stateUpdaters = {
@@ -66,7 +77,7 @@ function useTodos() {
     addTodo,
     completeTodo,
     deleteTodo,
-    setOpenModal,
+    editTodo,
     sincronizeTodos,
   };
 

@@ -1,33 +1,49 @@
 import React from "react";
 import "../styles/TodoForm.css";
+import { useNavigate } from "react-router-dom";
+import { Todo } from "./TodoList";
+import { useTodos } from "../hooks/useTodos";
 
 type TodoFormProps = {
-  addTodo: (text: string) => void;
-  setOpenModal: React.Dispatch<React.SetStateAction<boolean>>;
+  todo?: Todo;
 };
 
-function TodoForm({ addTodo, setOpenModal }: TodoFormProps) {
+function TodoForm({ todo }: TodoFormProps) {
+  const navigate = useNavigate();
   const [newTodoValue, setNewTodoValue] = React.useState("");
+  const {
+    stateUpdaters: { addTodo, editTodo },
+  } = useTodos();
+
+  React.useEffect(() => {
+    if (todo && !newTodoValue) {
+      setNewTodoValue(todo.text);
+    }
+  }, [todo, newTodoValue]);
 
   const onChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     setNewTodoValue(event.target.value);
   };
   const onCancel = () => {
-    setOpenModal(false);
+    navigate("/");
   };
   const onSubmit = (event: React.SubmitEvent) => {
     event.preventDefault();
-    addTodo(newTodoValue);
-    setOpenModal(false);
+    if (todo) {
+      editTodo(todo.id, newTodoValue);
+    } else {
+      addTodo(newTodoValue);
+    }
+    navigate("/");
   };
 
   return (
     <form onSubmit={onSubmit}>
-      <label>Escribe tu nuevo TODO</label>
+      <label>{todo ? "Edit this TODO" : "Create a new TODO"}</label>
       <textarea
         value={newTodoValue}
         onChange={onChange}
-        placeholder="Cortar la cebolla oara el almuerzo"
+        placeholder="Start tyyping here"
       />
       <div className="TodoForm-buttonContainer">
         <button
@@ -35,10 +51,10 @@ function TodoForm({ addTodo, setOpenModal }: TodoFormProps) {
           className="TodoForm-button TodoForm-button--cancel"
           onClick={onCancel}
         >
-          Cancelar
+          Abort
         </button>
         <button type="submit" className="TodoForm-button TodoForm-button--add">
-          Añadir
+          {todo ? "Update" : "Create"}
         </button>
       </div>
     </form>

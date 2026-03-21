@@ -5,6 +5,7 @@
   align-items: center;
   height: 48px;
   width: 48px;
+  border: none;
   /* background-color: #CCC; */
 }
 .Icon-container--check {
@@ -13,8 +14,14 @@
 }
 .Icon-container--delete {
   position: absolute;
-  top: -24px;
+  top: 0px;
   right: 0;
+}
+
+.Icon-container--edit {
+  position: absolute;
+  top: 0px;
+  right: 48px;
 }
 
 .Icon-svg {
@@ -27,4 +34,8 @@
 }
 .Icon-container:hover .Icon-svg--delete {
   fill: red;
+}
+
+.Icon-container:hover .Icon-svg--edit {
+  fill: cornflowerblue;
 }

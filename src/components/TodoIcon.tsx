@@ -2,8 +2,10 @@ import { ReactComponent as CheckSVG } from "../assets/check.svg";
 import { ReactComponent as DeleteSVG } from "../assets/delete.svg";
 import "../styles/TodoIcon.css";
 
+type IconType = keyof typeof iconTypes;
+
 type TodoIconProps = {
-  type: "check" | "delete";
+  type: IconType;
   color?: string;
   onClick: any;
 };
@@ -19,12 +21,13 @@ const iconTypes = {
 
 function TodoIcon({ type, color = "gray", onClick }: TodoIconProps) {
   return (
-    <span
+    <button
       className={`Icon-container Icon-container--${type}`}
       onClick={onClick}
+      aria-label={`${type}`}
     >
       {iconTypes[type](color)}
-    </span>
+    </button>
   );
 }
 

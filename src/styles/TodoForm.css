@@ -1,11 +1,12 @@
 form {
-  width: 90%;
-  max-width: 300px;
+  width: 80%;
+  max-width: 1200px;
   background-color: #fff;
   padding: 33px 40px;
   display: flex;
   justify-content: center;
   align-items: center;
+  margin: 0 auto;
   flex-direction: column;
 }
 

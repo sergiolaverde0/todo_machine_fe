@@ -1,16 +1,15 @@
+import { useNavigate } from "react-router-dom";
 import "../styles/CreateTodoButton.css";
 
-type CreateTodoButtonProps = {
-  setOpenModal: React.Dispatch<React.SetStateAction<boolean>>;
-};
-
-function CreateTodoButton(props: CreateTodoButtonProps) {
-  const onClickButton = () => {
-    props.setOpenModal((prevState) => !prevState);
-  };
+function CreateTodoButton() {
+  const navigate = useNavigate();
 
   return (
-    <button className="CreateTodoButton" onClick={onClickButton}>
+    <button
+      className="CreateTodoButton"
+      onClick={() => navigate("/new")}
+      aria-label="add"
+    >
       +
     </button>
   );

@@ -1,19 +1,19 @@
 import React from "react";
-import { useTodos } from "./hooks/useTodos";
-import { TodoHeader } from "./components/TodoHeader";
-import { TodoCounter } from "./components/TodoCounter";
-import { TodoSearch } from "./components/TodoSearch";
-import { TodoList } from "./components/TodoList";
-import { TodoItem } from "./components/TodoItem";
-import { TodoError } from "./components/TodoError";
-import { TodoLoading } from "./components/TodoLoading";
-import { EmptyTodos } from "./components/EmptyTodos";
-import { TodoForm } from "./components/TodoForm";
-import { CreateTodoButton } from "./components/CreateTodoButton";
-import { Modal } from "./components/Modal";
-import { ChangeAlert } from "./components/ChangeAlert";
+import { useTodos } from "../hooks/useTodos";
+import { TodoHeader } from "../components/TodoHeader";
+import { TodoCounter } from "../components/TodoCounter";
+import { TodoSearch } from "../components/TodoSearch";
+import { TodoList } from "../components/TodoList";
+import { TodoItem } from "../components/TodoItem";
+import { TodoError } from "../components/TodoError";
+import { TodoLoading } from "../components/TodoLoading";
+import { EmptyTodos } from "../components/EmptyTodos";
+import { CreateTodoButton } from "../components/CreateTodoButton";
+import { ChangeAlert } from "../components/ChangeAlert";
+import { useNavigate } from "react-router-dom";
 
-function App() {
+function HomeView() {
+  const navigate = useNavigate();
   const { state, stateUpdaters } = useTodos();
 
   const {
@@ -22,18 +22,11 @@ function App() {
     searchedTodos,
     totalTodos,
     completedTodos,
-    openModal,
     searchValue,
   } = state;
 
-  const {
-    setOpenModal,
-    addTodo,
-    completeTodo,
-    deleteTodo,
-    setSearchValue,
-    sincronizeTodos,
-  } = stateUpdaters;
+  const { completeTodo, deleteTodo, setSearchValue, sincronizeTodos } =
+    stateUpdaters;
 
   return (
     <React.Fragment>
@@ -65,26 +58,21 @@ function App() {
       >
         {(todo) => (
           <TodoItem
-            key={todo.text}
+            key={todo.id}
+            id={todo.id}
             text={todo.text}
             completed={todo.completed}
-            onComplete={() => completeTodo(todo.text)}
-            onDelete={() => deleteTodo(todo.text)}
+            onComplete={() => completeTodo(todo.id)}
+            onDelete={() => deleteTodo(todo.id)}
+            onEdit={() => navigate(`/edit/${todo.id}`)}
           />
         )}
       </TodoList>
-
-      {!!openModal && (
-        <Modal>
-          <TodoForm addTodo={addTodo} setOpenModal={setOpenModal} />
-        </Modal>
-      )}
-
-      <CreateTodoButton setOpenModal={setOpenModal} />
+      <CreateTodoButton />
 
       <ChangeAlert sincronize={sincronizeTodos} />
     </React.Fragment>
   );
 }
 
-export default App;
+export { HomeView };

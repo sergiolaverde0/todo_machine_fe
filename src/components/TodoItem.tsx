@@ -1,12 +1,15 @@
 import { CompleteIcon } from "./CompleteIcon";
 import { DeleteIcon } from "./DeleteIcon";
 import "../styles/TodoItem.css";
+import { EditIcon } from "./EditIcon";
 
 type TodoItemProps = {
+  id: string;
   text: string;
   completed: boolean;
   onComplete: () => void;
   onDelete: () => void;
+  onEdit: () => void;
 };
 
 function TodoItem(props: TodoItemProps) {
@@ -17,6 +20,7 @@ function TodoItem(props: TodoItemProps) {
         {props.text}
       </p>
       <DeleteIcon onDelete={props.onDelete} />
+      <EditIcon color="gray" complete={props.completed} onEdit={props.onEdit} />
     </li>
   );
 }
