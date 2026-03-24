@@ -8,6 +8,7 @@ type TodoIconProps = {
   type: IconType;
   color?: string;
   onClick: any;
+  disabled?: boolean;
 };
 
 const iconTypes = {
@@ -19,12 +20,18 @@ const iconTypes = {
   ),
 };
 
-function TodoIcon({ type, color = "gray", onClick }: TodoIconProps) {
+function TodoIcon({
+  type,
+  color = "gray",
+  onClick,
+  disabled = false,
+}: TodoIconProps) {
   return (
     <button
       className={`Icon-container Icon-container--${type}`}
       onClick={onClick}
       aria-label={`${type}`}
+      disabled={disabled}
     >
       {iconTypes[type](color)}
     </button>

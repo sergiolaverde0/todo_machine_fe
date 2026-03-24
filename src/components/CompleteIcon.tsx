@@ -11,6 +11,7 @@ function CompleteIcon({ completed, onComplete }: CompleteIconProps) {
       type="check"
       color={completed ? "#4caf50" : "gray"}
       onClick={onComplete}
+      disabled={completed}
     />
   );
 }
