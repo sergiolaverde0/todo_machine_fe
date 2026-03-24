@@ -10,7 +10,7 @@ type Todo = {
 type TodoListProps = {
   error: boolean;
   loading: boolean;
-  searchText: string;
+  searchText: string | null;
   totalTodos: number;
   searchedTodos: Todo[];
   render?: (todo: Todo) => React.ReactNode;
@@ -18,7 +18,7 @@ type TodoListProps = {
   onError: () => React.ReactNode;
   onLoading: () => React.ReactNode;
   onEmptyTodos: () => React.ReactNode;
-  onEmptySearchResults: (searchText: string) => React.ReactNode;
+  onEmptySearchResults: (searchText: string | null) => React.ReactNode;
 };
 
 function TodoList(props: TodoListProps) {
