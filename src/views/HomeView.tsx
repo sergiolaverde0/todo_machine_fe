@@ -58,13 +58,13 @@ function HomeView() {
       >
         {(todo) => (
           <TodoItem
-            key={todo.id}
-            id={todo.id}
+            key={todo.pk}
+            id={todo.pk}
             text={todo.text}
             completed={todo.completed}
-            onComplete={() => completeTodo(todo.id)}
-            onDelete={() => deleteTodo(todo.id)}
-            onEdit={() => navigate(`/edit/${todo.id}`)}
+            onComplete={() => completeTodo(todo.pk)}
+            onDelete={() => deleteTodo(todo.pk)}
+            onEdit={() => navigate(`/edit/${todo.pk}`)}
           />
         )}
       </TodoList>

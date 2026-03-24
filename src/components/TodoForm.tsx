@@ -11,15 +11,17 @@ type TodoFormProps = {
 function TodoForm({ todo }: TodoFormProps) {
   const navigate = useNavigate();
   const [newTodoValue, setNewTodoValue] = React.useState("");
+  const [initialized, setInitialized] = React.useState(false);
   const {
-    stateUpdaters: { addTodo, editTodo },
+    stateUpdaters: { addTodo, editTodo, setLoading },
   } = useTodos();
 
   React.useEffect(() => {
-    if (todo && !newTodoValue) {
+    if (todo && !initialized) {
       setNewTodoValue(todo.text);
+      setInitialized(true);
     }
-  }, [todo, newTodoValue]);
+  }, [todo, initialized]);
 
   const onChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     setNewTodoValue(event.target.value);
@@ -27,12 +29,13 @@ function TodoForm({ todo }: TodoFormProps) {
   const onCancel = () => {
     navigate("/");
   };
-  const onSubmit = (event: React.SubmitEvent) => {
+  const onSubmit = async (event: React.SubmitEvent) => {
     event.preventDefault();
+    setLoading(true);
     if (todo) {
-      editTodo(todo.id, newTodoValue);
+      await editTodo(todo.pk, newTodoValue);
     } else {
-      addTodo(newTodoValue);
+      await addTodo(newTodoValue);
     }
     navigate("/");
   };

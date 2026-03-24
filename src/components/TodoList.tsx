@@ -2,7 +2,7 @@ import React from "react";
 import "../styles/TodoList.css";
 
 type Todo = {
-  id: string;
+  pk: number;
   text: string;
   completed: boolean;
 };

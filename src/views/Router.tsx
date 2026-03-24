@@ -10,7 +10,7 @@ function Router() {
       <Routes>
         <Route path="/" element={<HomeView />} />
         <Route path="/new" element={<NewView />} />
-        <Route path="/edit/:id" element={<EditView />} />
+        <Route path="/edit/:pk" element={<EditView />} />
         <Route path="*" element={<NotFoundView />} />
       </Routes>
     </HashRouter>

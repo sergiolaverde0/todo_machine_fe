@@ -4,7 +4,7 @@ import "../styles/TodoItem.css";
 import { EditIcon } from "./EditIcon";
 
 type TodoItemProps = {
-  id: string;
+  id: number;
   text: string;
   completed: boolean;
   onComplete: () => void;

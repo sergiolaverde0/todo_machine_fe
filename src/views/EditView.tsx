@@ -4,11 +4,11 @@ import { useTodos } from "../hooks/useTodos";
 import { TodoLoading } from "../components/TodoLoading";
 
 const EditView = () => {
-  const { id } = useParams();
+  const { pk } = useParams();
   const {
     state: { getTodo, loading },
   } = useTodos();
-  const current = getTodo(id!);
+  const current = getTodo(parseInt(pk!));
   if (loading) {
     return <TodoLoading />;
   }
