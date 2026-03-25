@@ -1,5 +1,7 @@
+@import "tailwindcss";
+
 .TodoItem {
-  background-color: #fafafa;
+  /* background-color: #fafafa; */
   position: relative;
   display: flex;
   justify-content: center;

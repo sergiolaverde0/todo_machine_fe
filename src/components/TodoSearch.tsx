@@ -21,7 +21,7 @@ function TodoSearch({ searchValue, setSearchValue, loading }: TodoSearchProps) {
   return (
     <input
       className="TodoSearch"
-      placeholder="Cebolla"
+      placeholder="Search"
       value={searchValue ?? ""}
       onChange={onSearchValueChange}
       disabled={loading}

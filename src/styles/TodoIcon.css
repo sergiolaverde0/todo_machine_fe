@@ -14,13 +14,11 @@
 }
 .Icon-container--delete {
   position: absolute;
-  top: 0px;
   right: 0;
 }
 
 .Icon-container--edit {
   position: absolute;
-  top: 0px;
   right: 48px;
 }
 

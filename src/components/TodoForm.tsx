@@ -42,11 +42,11 @@ function TodoForm({ todo }: TodoFormProps) {
 
   return (
     <form onSubmit={onSubmit}>
-      <label>{todo ? "Edit this TODO" : "Create a new TODO"}</label>
+      <label>{todo ? "Update" : "Create"}</label>
       <textarea
         value={newTodoValue}
         onChange={onChange}
-        placeholder="Start tyyping here"
+        placeholder="Start typing here"
       />
       <div className="TodoForm-buttonContainer">
         <button

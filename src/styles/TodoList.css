@@ -3,3 +3,8 @@ ul {
   padding: 0 0 56px 0;
   list-style: none;
 }
+
+.TodoList-container {
+  align-items: center;
+  padding: 0 80px;
+}
