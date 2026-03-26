@@ -1,5 +1,5 @@
-import { ReactComponent as CheckSVG } from "../assets/check.svg";
-import { ReactComponent as DeleteSVG } from "../assets/delete.svg";
+import CheckSVG from "../assets/check.svg?react";
+import DeleteSVG from "../assets/delete.svg?react";
 import "../styles/TodoIcon.css";
 
 type IconType = keyof typeof iconTypes;

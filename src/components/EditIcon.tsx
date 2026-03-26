@@ -1,4 +1,4 @@
-import { ReactComponent as EditSVG } from "../assets/edit.svg";
+import EditSVG from "../assets/edit.svg?react";
 
 type EditIconProps = {
   color: string;
